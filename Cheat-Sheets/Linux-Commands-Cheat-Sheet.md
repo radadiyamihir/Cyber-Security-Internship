@@ -1,144 +1,145 @@
 # Linux Commands Cheat Sheet
 
-Examples use ordinary files and directories. Replace names such as
-`practice.txt` with paths you have checked. Some commands can permanently
-change or remove data; read the description and verify the target before
-running them. Use `man command` for full documentation.
+Linux commands are useful for everyday computer use, system administration,
+networking, and cybersecurity. Examples below are for learning on a system you
+own or are authorized to use. Check paths before changing or deleting files;
+some actions cannot easily be undone. Command options can vary between Linux
+distributions.
 
-## Getting help and navigating
+## 1. Basic Commands
 
-1. `man ls` — Open the manual for a command. Example: `man cp`.
-2. `command --help` — Show a command's short help. Example: `cp --help`.
-3. `pwd` — Print the current directory. Example: `pwd`.
-4. `ls` — List files and directories. Example: `ls`.
-5. `ls -la` — List all entries, including hidden ones, with details.
-   Example: `ls -la`.
-6. `cd` — Change directory. Example: `cd Documents`.
-7. `cd ..` — Move to the parent directory. Example: `cd ..`.
-8. `clear` — Clear the terminal display. Example: `clear`.
-9. `history` — Show recent shell commands. Example: `history`.
-10. `whoami` — Print the current username. Example: `whoami`.
+| Command | Description |
+|---|---|
+| `pwd` | Show the current directory. |
+| `ls` | List files and directories. |
+| `ls -la` | Show all entries, including hidden files, with details. |
+| `cd folder` | Change to the specified directory. |
+| `cd ..` | Go to the parent directory. |
+| `mkdir test` | Create a directory named `test`. |
+| `touch file.txt` | Create an empty file or update its timestamp. |
+| `cat file.txt` | Print a small text file's contents. |
+| `less file.txt` | Read a file one screen at a time; press `q` to exit. |
+| `head -n 5 file.txt` | Show the first five lines of a file. |
+| `tail -n 5 file.txt` | Show the last five lines of a file. |
+| `cp file.txt copy.txt` | Copy a file. |
+| `cp -r folder backup` | Copy a directory and its contents. |
+| `mv old.txt new.txt` | Rename or move a file. |
+| `rm file.txt` | Delete a file. Deletion may be permanent; verify the path first. |
+| `rmdir empty-folder` | Remove an empty directory. |
+| `clear` | Clear the terminal display. |
+| `file file.txt` | Identify a file's type. |
+| `stat file.txt` | Show file metadata such as size and permissions. |
+| `find . -name "*.txt"` | Find text files under the current directory. |
+| `grep "word" file.txt` | Find lines containing text in a file. |
+| `wc -l file.txt` | Count the lines in a file. |
+| `sort names.txt` | Sort lines in a text file. |
+| `diff old.txt new.txt` | Compare the contents of two text files. |
+| `echo "Hello, Linux"` | Print text in the terminal. |
+| `man ls` | Open the manual page for `ls`. |
+| `ls --help` | Show brief help for `ls`. |
+| `history` | Show recent commands entered in the shell. |
 
-## Working with files and directories
+## 2. System Information
 
-11. `mkdir` — Create a directory. Example: `mkdir practice`.
-12. `touch` — Create an empty file or update its timestamp. Example:
-    `touch practice.txt`.
-13. `cp` — Copy a file. Example: `cp practice.txt practice-copy.txt`.
-14. `cp -r` — Copy a directory and its contents. Example:
-    `cp -r practice practice-backup`.
-15. `mv` — Move or rename a file. Example:
-    `mv practice-copy.txt renamed.txt`.
-16. `rm -i` — Remove a file after asking for confirmation. Example:
-    `rm -i renamed.txt`. **Removal can be permanent; check the path first.**
-17. `rmdir` — Remove an empty directory. Example: `rmdir empty-folder`.
-18. `file` — Identify a file's type. Example: `file practice.txt`.
-19. `stat` — Show file metadata. Example: `stat practice.txt`.
-20. `basename` — Print the final part of a path. Example:
-    `basename /home/alex/practice.txt`.
-21. `dirname` — Print the directory part of a path. Example:
-    `dirname /home/alex/practice.txt`.
-22. `ln -s` — Create a symbolic link. Example:
-    `ln -s practice.txt practice-link`.
+| Command | Description |
+|---|---|
+| `whoami` | Show the current username. |
+| `hostname` | Show the computer's host name. |
+| `uname -a` | Show kernel and system information. |
+| `date` | Show the current date and time. |
+| `uptime` | Show how long the system has been running and its load averages. |
+| `df -h` | Show filesystem space in readable units. |
+| `free -h` | Show memory information in readable units. |
+| `du -sh folder` | Show the total size of a directory. |
+| `ps` | Show processes associated with the current terminal. |
+| `ps aux` | Show a broader list of running processes. |
+| `top` | View processes and system activity interactively; press `q` to exit. |
+| `id` | Show the current user's ID and group memberships. |
+| `groups` | Show the groups for the current user. |
+| `env` | Display environment variables; review output before sharing. |
+| `which ls` | Show the location of a command found in the search path. |
+| `cal` | Display a calendar, if the utility is installed. |
+| `sleep 2` | Wait for two seconds. |
 
-## Reading and searching text
+## 3. Networking Commands
 
-23. `cat` — Print a small file's contents. Example: `cat practice.txt`.
-24. `less` — View a file one screen at a time. Example: `less /etc/hosts`.
-25. `head` — Show the first lines of a file. Example:
-    `head -n 5 practice.txt`.
-26. `tail` — Show the last lines of a file. Example:
-    `tail -n 5 practice.txt`.
-27. `wc` — Count lines, words, or bytes. Example: `wc -l practice.txt`.
-28. `sort` — Sort lines of text. Example: `sort names.txt`.
-29. `uniq` — Remove adjacent duplicate lines (sort first if needed). Example:
-    `sort names.txt | uniq`.
-30. `grep` — Find matching text. Example: `grep "hello" practice.txt`.
-31. `grep -n` — Show matching lines with line numbers. Example:
-    `grep -n "hello" practice.txt`.
-32. `find` — Find files below a directory. Example:
-    `find . -name "*.txt"`.
-33. `cut` — Select fields or character ranges from lines. Example:
-    `cut -d: -f1 /etc/passwd`.
-34. `tr` — Translate or remove characters from standard input. Example:
-    `echo "hello" | tr 'a-z' 'A-Z'`.
-35. `sed` — Make a simple text transformation in output. Example:
-    `echo "hello" | sed 's/hello/hi/'`.
-36. `awk` — Process text by fields. Example: `echo "red blue" | awk '{print $1}'`.
-37. `tee` — Write input to a file and also display it. Example:
-    `echo "sample" | tee sample.txt`.
-38. `diff` — Compare two text files. Example: `diff original.txt updated.txt`.
+Use network commands only on systems and networks where you have permission.
+Some networks block connectivity checks, and an unsuccessful response does not
+necessarily mean a host is offline.
 
-## Permissions and archives
+| Command | Description |
+|---|---|
+| `ip addr` | Display network interfaces and their IP addresses. |
+| `ip route` | Display the local routing table. |
+| `ping 8.8.8.8` | Test connectivity to a public address; stop with `Ctrl+C`. |
+| `ss -tuln` | Show local listening TCP and UDP sockets. |
+| `hostname -I` | Display local IP addresses on many Linux distributions. |
+| `getent hosts example.com` | Look up a host name using the system name service. |
+| `curl -I https://example.com` | Request response headers from a website. |
 
-39. `chmod` — Change file permissions. Example for a practice file:
-    `chmod u+x script.sh`. Check the path and understand who gains access.
-40. `chown` — Change file owner (usually requires administrator rights).
-    Example: `sudo chown "$USER" practice.txt`.
-41. `umask` — Show or set the default permission mask. Example: `umask`.
-42. `tar -tf` — List an archive's contents without extracting it. Example:
-    `tar -tf archive.tar`.
-43. `tar -czf` — Create a compressed archive. Example:
-    `tar -czf practice.tar.gz practice/`.
-44. `gzip -k` — Compress a file while keeping the original. Example:
-    `gzip -k practice.txt`.
-45. `unzip -l` — List the contents of a ZIP archive. Example:
-    `unzip -l archive.zip`.
+## 4. File Permissions
 
-## System and process information
+Use permission and ownership commands only on files you own or are authorized
+to administer. Check the target path before making changes.
 
-46. `date` — Show the current date and time. Example: `date`.
-47. `cal` — Display a calendar (if installed). Example: `cal`.
-48. `uname -a` — Show kernel and system information. Example: `uname -a`.
-49. `hostname` — Show the system's host name. Example: `hostname`.
-50. `uptime` — Show how long the system has been running and load averages.
-    Example: `uptime`.
-51. `free -h` — Show memory usage in readable units. Example: `free -h`.
-52. `df -h` — Show available filesystem space. Example: `df -h`.
-53. `du -sh` — Show a directory's total size. Example: `du -sh Documents`.
-54. `ps` — Show processes associated with the current terminal. Example:
-    `ps`.
-55. `ps aux` — Show a broader process list. Example: `ps aux`.
-56. `top` — View processes and system activity interactively. Example: `top`;
-    press `q` to exit.
-57. `kill` — Ask a process to stop by its PID. Example:
-    `kill 12345` (only use a PID you own and have verified).
-58. `jobs` — List jobs started in the current shell. Example: `jobs`.
-59. `sleep` — Wait for a specified time. Example: `sleep 2`.
+| Command | Description |
+|---|---|
+| `ls -l` | View file permissions, owner, and group. |
+| `chmod 755 file.sh` | Set owner read/write/execute and group/other read/execute permissions. |
+| `chmod u+x file.sh` | Add execute permission for the file's owner. |
+| `chown user file.txt` | Change the file owner; normally requires administrator privileges. |
+| `umask` | Display the default permission mask for newly created files. |
+| `sudo command` | Run an authorized command with elevated privileges; use only when needed. |
+| `ln -s file.txt file-link` | Create a symbolic link to a file. |
 
-## Users and networking
+## 5. Help Commands
 
-60. `id` — Show your user and group IDs. Example: `id`.
-61. `groups` — Show groups for the current user. Example: `groups`.
-62. `ip addr` — Show network interfaces and addresses. Example: `ip addr`.
-63. `ip route` — Show the local routing table. Example: `ip route`.
-64. `ping -c 4` — Test reachability of a host with a few packets. Example:
-    `ping -c 4 example.com`. Use only where permitted; some networks block it.
-65. `getent hosts` — Look up a host name using the system name service.
-    Example: `getent hosts example.com`.
-66. `ss -tuln` — Show local listening TCP and UDP sockets. Example:
-    `ss -tuln`.
-67. `curl -I` — Request response headers from a web address. Example:
-    `curl -I https://example.com`. Use for ordinary access to sites you are
-    authorized to visit.
+| Command | Description |
+|---|---|
+| `man ls` | Open the detailed manual for `ls`. |
+| `ls --help` | Show a short usage guide for `ls`. |
+| `command --help` | Show help for a command, when supported. |
+| `history` | Review recent commands in the current shell. |
+| `command -v python3` | Check how the shell will resolve a command. |
 
-## Shell and package basics
+## More Useful Commands
 
-68. `echo` — Print text or a variable. Example: `echo "Hello, Linux"`.
-69. `printf` — Print formatted text. Example: `printf 'Name: %s\n' "Alex"`.
-70. `env` — Display environment variables. Example: `env`. Avoid sharing
-    output; it may contain sensitive values.
-71. `which` — Show the path of a command found in `PATH`. Example: `which ls`.
-72. `command -v` — Check how the shell will resolve a command. Example:
-    `command -v python3`.
-73. `sudo` — Run a command with elevated privileges when authorized. Example:
-    `sudo apt update` on a Debian-based system. Review commands carefully and
-    do not use administrator access unnecessarily.
-74. `apt search` — Search available packages on Debian-based systems. Example:
-    `apt search editor`.
-75. `apt show` — View package details on Debian-based systems. Example:
-    `apt show nano`.
+### Text and data
 
-Command availability and options vary by Linux distribution. Avoid running
-unfamiliar commands as administrator, and be especially careful with commands
-that delete files, change permissions, or modify system settings.
+| Command | Description |
+|---|---|
+| `cut -d: -f1 /etc/passwd` | Select the first colon-separated field from each line. |
+| `tr 'a-z' 'A-Z'` | Translate lowercase letters to uppercase from standard input. |
+| `sed 's/old/new/' file.txt` | Print text with the first matching `old` changed to `new` on each line. |
+| `awk '{print $1}' file.txt` | Print the first whitespace-separated field from each line. |
+| `tee output.txt` | Write standard input to a file and display it. |
+| `uniq` | Remove adjacent duplicate lines; sort first if needed. |
+| `printf 'Name: %s\n' "Alex"` | Print formatted text. |
+
+### Archives and packages
+
+| Command | Description |
+|---|---|
+| `tar -tf archive.tar` | List the contents of a tar archive without extracting it. |
+| `tar -czf practice.tar.gz practice/` | Create a compressed archive of a directory. |
+| `gzip -k file.txt` | Compress a file while keeping the original. |
+| `unzip -l archive.zip` | List the contents of a ZIP archive. |
+| `apt search editor` | Search packages on Debian-based distributions. |
+| `apt show nano` | Show package information on Debian-based distributions. |
+
+### Additional system and shell tools
+
+| Command | Description |
+|---|---|
+| `basename /home/alex/file.txt` | Print the final component of a path. |
+| `dirname /home/alex/file.txt` | Print the directory component of a path. |
+| `jobs` | List jobs started from the current shell. |
+| `kill 12345` | Ask the process with the specified ID to stop; verify the ID first. |
+| `hostname` | Display the system's host name. |
+| `command -v ls` | Show how the current shell resolves `ls`. |
+
+## Conclusion
+
+Linux commands are essential for system administration, networking, and
+cybersecurity. Practice with harmless sample files, learn what a command will
+do before running it, and use elevated privileges only when necessary.
